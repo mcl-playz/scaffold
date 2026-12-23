@@ -10,7 +10,7 @@ Every command is a class that extends `CommandBase` and is annotated with `@Comm
 
 ```java
 @Command(value = "greet", description = "Greet a player")
-public class GreetCommand extends CommandBase {
+public class GreetCommand implements CommandBase {
     @Root
     public void root(CommandContext ctx) {
         ctx.sender().sendMessage("Usage: /greet <player>");
