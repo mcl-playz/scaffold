@@ -37,7 +37,7 @@ Subcommand paths can be multi-level by using spaces in the `@Sub` value:
 
 ```java
 @Sub(value = "settings reset", description = "Reset all settings")
-public void resetSettings(MCommandContext ctx) {
+public void resetSettings(CommandContext ctx) {
     // handles /mycommand settings reset
 }
 ```
@@ -48,7 +48,7 @@ Arguments can be marked optional. Optional arguments must always be trailing and
 
 ```java
 @Sub(value = "info", description = "Show info")
-public void info(MCommandContext ctx, @Nullable @Arg(value = "page", optional = true) Integer page) {
+public void info(CommandContext ctx, @Nullable @Arg(value = "page", optional = true) Integer page) {
     int p = page != null ? page : 1;
     // ...
 }
