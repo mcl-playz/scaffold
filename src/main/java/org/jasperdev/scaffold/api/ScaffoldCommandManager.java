@@ -125,7 +125,7 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 							"Required argument '" + arg.value() + "' cannot follow optional arguments in @Sub(\"" + sub.value() + "\")"
 					);
 				}
-				if(arg.optional() && !param.isAnnotationPresent(Nullable.class)){
+				if(arg.optional() && !isNullable(param)){
 					throw new IllegalArgumentException(
 							"Optional argument '" + arg.value() + "' must be annotated @Nullable in @Sub(\"" + sub.value() + "\")"
 					);
@@ -386,5 +386,29 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 		if(method != null) return extractor.apply(method);
 		if(clazz != null) return extractor.apply(clazz);
 		return defaultValue;
+	}
+
+	private static final Set<String> NULLABLE_ANNOTATIONS = Set.of(
+			"javax.annotation.Nullable",
+			"jakarta.annotation.Nullable",
+			"org.jspecify.annotations.Nullable",
+			"org.jetbrains.annotations.Nullable",
+			"org.checkerframework.checker.nullness.qual.Nullable",
+			"edu.umd.cs.findbugs.annotations.Nullable"
+	);
+
+	private static boolean isNullable(Parameter param){
+		return hasNullable(param.getAnnotations()) // @Target(PARAMETER)
+				|| hasNullable(param.getAnnotatedType().getAnnotations()); // @Target(TYPE_USE)
+	}
+
+	private static boolean hasNullable(Annotation[] annotations){
+		for(final Annotation annotation : annotations){
+			final String name = annotation.annotationType().getName();
+			if(NULLABLE_ANNOTATIONS.contains(name)
+					|| annotation.annotationType().getSimpleName().equals("Nullable"))
+				return true;
+		}
+		return false;
 	}
 }
