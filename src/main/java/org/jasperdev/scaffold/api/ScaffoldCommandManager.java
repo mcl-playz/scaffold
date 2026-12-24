@@ -56,7 +56,8 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 			commandName = root.getName();
 			Permission classPermission = command.getClass().getAnnotation(Permission.class);
 
-			if(config.canAutoInjectHelp()){
+			boolean hasArgChild = root.getChildren().stream().anyMatch(c -> c.getType() != null);
+			if(config.canAutoInjectHelp() && !hasArgChild){
 				CommandNode helpNode = new CommandNode("help", "Usage for command").setExecutor(ctx ->
 						ctx.sender().sendMessage(HelpGenerator.generate(root))
 				);
