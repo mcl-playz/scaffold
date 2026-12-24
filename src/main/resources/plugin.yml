@@ -1,5 +1,5 @@
 name: Scaffold
-version: '2.1.0'
+version: '2.1.1-rc.1'
 main: org.jasperdev.scaffold.Scaffold
 api-version: '1.21'
 load: STARTUP
