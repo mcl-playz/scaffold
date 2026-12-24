@@ -115,6 +115,7 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 			// build arg nodes — optional args must be trailing
 			Map<String, ChoicesProvider> choices = instance.choices();
 			CommandNode firstOptionalParent = null;
+			final List<CommandNode> optionalArgNodes = new ArrayList<>();
 			boolean seenOptional = false;
 			for(Parameter param : method.getParameters()){
 				if(!param.isAnnotationPresent(Arg.class)) continue;
@@ -148,6 +149,7 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 
 				CommandNode argNode = new CommandNode(option);
 				current.addChild(argNode);
+				if(arg.optional()) optionalArgNodes.add(argNode);
 				current = argNode;
 			}
 
@@ -207,6 +209,7 @@ public final class ScaffoldCommandManager implements CommandExecutor, TabComplet
 			current.setExecutor(exec);
 			if(firstOptionalParent != null){
 				firstOptionalParent.setExecutor(exec);
+				optionalArgNodes.forEach(node -> node.setExecutor(exec));
 			}
 		}
 
